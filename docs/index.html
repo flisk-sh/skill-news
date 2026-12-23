@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>skill-news: new Claude Code skills, weekly</title>
 <meta name="description" content="A weekly popup in Claude Code that shows new skills from GitHub and installs the ones you pick.">
+<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
 <style>
   :root { --bg:#fbfaf7; --fg:#1f1e1b; --muted:#6b6a64; --card:#fff; --line:#e4e1d8; --accent:#d97757; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1a1917; --fg:#f1efe8; --muted:#a3a198; --card:#242321; --line:#3a3834; } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 16px/1.6 "Flisk Sans",system-ui,-apple-system,sans-serif; letter-spacing:normal; }
   main { max-width:640px; margin:0 auto; padding:48px 16px; }
+  h1, h2, h3 { font-weight:450; letter-spacing:-0.016em; }
   h1 { font-size:32px; margin:0 0 8px; }
   p.lead { color:var(--muted); margin:0 0 28px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
@@ -22,6 +24,7 @@
   h2 { font-size:18px; margin:36px 0 8px; }
   ul { padding-left:20px; color:var(--muted); }
   a { color:var(--accent); }
+  footer { color:var(--muted); font-size:14px; margin-top:36px; }
 </style>
 </head>
 <body>
@@ -43,6 +46,7 @@
     <li>A weekly Claude Code task reads the feed and asks you what to install.</li>
     <li>No server, no keys, no database. <a href="https://github.com/flisk-sh/skill-news">Source on GitHub</a>.</li>
   </ul>
+  <footer>Privacy: this page loads the typeface Flisk Sans from GitHub (raw.githubusercontent.com, stylesheet from flisk.si), so GitHub receives your IP address.</footer>
 </main>
 <script>
   var PROMPT = "Every Monday at 9, read https://raw.githubusercontent.com/flisk-sh/skill-news/main/feed.xml, find skills added in the last 7 days, ask me with the AskUserQuestion popup (multi-select) which to install, and copy the chosen ones into ~/.claude/skills/.";
