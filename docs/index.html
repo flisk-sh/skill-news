@@ -26,6 +26,7 @@
   a { color:var(--accent); }
   footer { color:var(--muted); font-size:14px; margin-top:36px; }
 </style>
+<script src="https://flisk.si/assets/bar.js" defer></script>
 </head>
 <body>
 <main>
@@ -46,7 +47,7 @@
     <li>A weekly Claude Code task reads the feed and asks you what to install.</li>
     <li>No server, no keys, no database. <a href="https://github.com/flisk-sh/skill-news">Source on GitHub</a>.</li>
   </ul>
-  <footer>Privacy: this page loads the typeface Flisk Sans from GitHub (raw.githubusercontent.com, stylesheet from flisk.si), so GitHub receives your IP address.</footer>
+  <footer>Privacy: this page loads the typeface Flisk Sans from GitHub (raw.githubusercontent.com, stylesheet from flisk.si), so GitHub receives your IP address. The Flisk header counts visits with Flisk Analytics (flisk.sh), and keeps your choice of look and pinned or recent tools in cookies.</footer>
 </main>
 <script>
   var PROMPT = "Every Monday at 9, read https://raw.githubusercontent.com/flisk-sh/skill-news/main/feed.xml, find skills added in the last 7 days, ask me with the AskUserQuestion popup (multi-select) which to install, and copy the chosen ones into ~/.claude/skills/.";

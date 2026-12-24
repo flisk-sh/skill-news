@@ -19,3 +19,12 @@ test("the page sets Flisk Sans first, with headline weight and tracking", () => 
 test("the footer says GitHub receives the visitor's IP address", () => {
 	assert.match(html, /Flisk Sans from GitHub \(raw\.githubusercontent\.com, stylesheet from flisk\.si\), so GitHub receives your IP address/);
 });
+
+test("the page loads the shared Flisk header", () => {
+	assert.ok(html.includes('<script src="https://flisk.si/assets/bar.js" defer></script>'));
+});
+
+test("the footer says the header counts visits and can keep cookies", () => {
+	assert.match(html, /The Flisk header counts visits with Flisk Analytics/);
+	assert.match(html, /keeps your choice of look and pinned or recent tools in cookies/);
+});
