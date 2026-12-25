@@ -28,3 +28,20 @@ test("the footer says the header counts visits and can keep cookies", () => {
 	assert.match(html, /The Flisk header counts visits with Flisk Analytics/);
 	assert.match(html, /keeps your choice of look and pinned or recent tools in cookies/);
 });
+
+test("a shared link shows a large preview image", () => {
+	for (const tag of [
+		'<meta property="og:title" content="skill-news: new Claude Code skills, weekly">',
+		'<meta property="og:url" content="https://skills.flisk.si/">',
+		'<meta property="og:image" content="https://skills.flisk.si/og.png">',
+		'<meta name="twitter:card" content="summary_large_image">',
+	]) assert.ok(html.includes(tag), tag);
+	assert.match(html, /<meta property="og:description" content="[^"]+">/);
+});
+
+test("the preview image is a 1200x630 PNG under 600 KB", () => {
+	const png = readFileSync(new URL("./docs/og.png", import.meta.url));
+	assert.equal(png.toString("latin1", 1, 4), "PNG");
+	assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+	assert.ok(png.length < 600 * 1024);
+});
