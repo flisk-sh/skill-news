@@ -45,3 +45,9 @@ test("the preview image is a 1200x630 PNG under 600 KB", () => {
 	assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 	assert.ok(png.length < 600 * 1024);
 });
+
+test("the sitemap lists the page and robots.txt names the sitemap", () => {
+	const read = (file) => readFileSync(new URL(`./docs/${file}`, import.meta.url), "utf8");
+	assert.deepEqual(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]), ["https://skills.flisk.si/"]);
+	assert.match(read("robots.txt"), /^Sitemap: https:\/\/skills\.flisk\.si\/sitemap\.xml$/m);
+});
