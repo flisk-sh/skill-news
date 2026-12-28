@@ -29,9 +29,13 @@ test("the footer says the header counts visits and can keep cookies", () => {
 	assert.match(html, /keeps your choice of look and pinned or recent tools in cookies/);
 });
 
+test("the title names Flisk", () => {
+	assert.match(html, /<title>[^<]*Flisk/);
+});
+
 test("a shared link shows a large preview image", () => {
 	for (const tag of [
-		'<meta property="og:title" content="skill-news: new Claude Code skills, weekly">',
+		'<meta property="og:title" content="Flisk skill-news: new Claude Code skills, weekly">',
 		'<meta property="og:url" content="https://skills.flisk.si/">',
 		'<meta property="og:image" content="https://skills.flisk.si/og.png">',
 		'<meta name="twitter:card" content="summary_large_image">',
