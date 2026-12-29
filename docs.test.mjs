@@ -36,8 +36,8 @@ test("the title names Flisk", () => {
 test("a shared link shows a large preview image", () => {
 	for (const tag of [
 		'<meta property="og:title" content="Flisk skill-news: new Claude Code skills, weekly">',
-		'<meta property="og:url" content="https://skills.flisk.si/">',
-		'<meta property="og:image" content="https://skills.flisk.si/og.png">',
+		'<meta property="og:url" content="https://skill-news.flisk.si/">',
+		'<meta property="og:image" content="https://skill-news.flisk.si/og.png">',
 		'<meta name="twitter:card" content="summary_large_image">',
 	]) assert.ok(html.includes(tag), tag);
 	assert.match(html, /<meta property="og:description" content="[^"]+">/);
@@ -52,8 +52,8 @@ test("the preview image is a 1200x630 PNG under 600 KB", () => {
 
 test("the sitemap lists the page and robots.txt names the sitemap", () => {
 	const read = (file) => readFileSync(new URL(`./docs/${file}`, import.meta.url), "utf8");
-	assert.deepEqual(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]), ["https://skills.flisk.si/"]);
-	assert.match(read("robots.txt"), /^Sitemap: https:\/\/skills\.flisk\.si\/sitemap\.xml$/m);
+	assert.deepEqual(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]), ["https://skill-news.flisk.si/"]);
+	assert.match(read("robots.txt"), /^Sitemap: https:\/\/skill-news\.flisk\.si\/sitemap\.xml$/m);
 });
 
 test("the list on the page is the feed this repository writes, put in as text", () => {
@@ -61,4 +61,11 @@ test("the list on the page is the feed this repository writes, put in as text", 
 	assert.doesNotMatch(html, /innerHTML|insertAdjacentHTML/);
 	const feed = readFileSync(new URL("./feed.xml", import.meta.url), "utf8");
 	assert.match(feed, /<item><title>[^<]+ \| [\w.-]+\/[\w.-]+<\/title><link>https:\/\/github\.com\//);
+});
+
+test("the site deploys to its own address and leaves out the files that are not pages", () => {
+	const read = (file) => readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
+	assert.match(read("wrangler.toml"), /pattern = "skill-news\.flisk\.si", custom_domain = true/);
+	assert.match(read(".github/workflows/deploy.yml"), /url: https:\/\/skill-news\.flisk\.si$/m);
+	assert.deepEqual(read("docs/.assetsignore").trim().split("\n"), ["CNAME", "gel.json", "adr"]);
 });

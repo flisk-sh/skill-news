@@ -1,0 +1,26 @@
+name: Deploy
+# skill-news.flisk.si. The steps are shared: flisk-sh/.github deploy-worker.yml. flisk-sh/secrets makes and replaces the token.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "wrangler.toml", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy-token-rotated]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@8d7e828c5abf3dc327157db14339922a4044aca6 # main
+    with:
+      url: https://skill-news.flisk.si
+      checks: |
+        / 200 skill-news
+        /robots.txt 200 Sitemap
+      database: false
+      test: node --test
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
