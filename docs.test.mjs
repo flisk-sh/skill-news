@@ -55,3 +55,10 @@ test("the sitemap lists the page and robots.txt names the sitemap", () => {
 	assert.deepEqual(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]), ["https://skills.flisk.si/"]);
 	assert.match(read("robots.txt"), /^Sitemap: https:\/\/skills\.flisk\.si\/sitemap\.xml$/m);
 });
+
+test("the list on the page is the feed this repository writes, put in as text", () => {
+	assert.ok(html.includes('var FEED = "https://raw.githubusercontent.com/flisk-sh/skill-news/main/feed.xml"'));
+	assert.doesNotMatch(html, /innerHTML|insertAdjacentHTML/);
+	const feed = readFileSync(new URL("./feed.xml", import.meta.url), "utf8");
+	assert.match(feed, /<item><title>[^<]+ \| [\w.-]+\/[\w.-]+<\/title><link>https:\/\/github\.com\//);
+});
