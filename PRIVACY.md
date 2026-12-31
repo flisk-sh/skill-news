@@ -1,33 +1,30 @@
 # Privacy
 
-<!-- gel:privacy facts=2cc93e8d -->
-
-This page says what this app stores and who it talks to. GEL wrote it from what the code does, so it only lists what the code shows. Where GEL could not read a fact, the page says so.
+This page says what skill-news stores and who it talks to.
 
 ## What is stored
 
-GEL found no database tables, bindings or browser storage keys in the code it can read (SQL files, `CREATE TABLE` statements, `wrangler` bindings, `localStorage`, `sessionStorage` and IndexedDB calls). This does not mean nothing is stored: what the app keeps is unread.
+skill-news has no database and asks for no account or keys. It publishes one public RSS feed of changes in other public skill repositories.
 
 ## Cookies
 
-GEL found no cookie names in the code it can read. This does not mean no cookie is set: a name built at run time is unread.
+The Flisk header on https://skill-news.flisk.si can keep these cookies, shared by the sites on flisk.si, for up to one year:
+
+- `flisk_theme`: the look you chose
+- `flisk_pins`: the tools you pinned
+- `flisk_recent`: the tools you opened from the header
+- `flisk_map`: whether you turned the product map off
 
 ## Other services
 
-GEL found nothing here in the code it can read.
+The website loads files from these hosts, which therefore see your IP address:
 
-## Signing in
-
-GEL found nothing here in the code it can read.
-
-## What is public
-
-GEL found nothing here in the code it can read.
+- flisk.si: the header, the footer and the font stylesheet
+- flisk.sh: Flisk Analytics, which counts visits
+- raw.githubusercontent.com (GitHub): the Flisk Sans font and the feed shown on the page
 
 ## Contact
 
 Questions or a request to remove your data: open an issue at https://github.com/flisk-sh/skill-news/issues.
 
-Last generated: 2026-12-29
-
-<!-- gel:wrote 0431cd8e 399c5dee 54135730 0f84031c 3ec476a8 696303fc 6678c2c7 f3f89b96 84cb2cdf 834b1946 79737c4f b6c925ac b226447a -->
+Last updated: 2026-12-31
