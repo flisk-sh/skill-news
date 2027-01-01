@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@8d7e828c5abf3dc327157db14339922a4044aca6 # main
+    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@33415b969dae3277b5d3a097f6308d9418d7a0b5 # main
     with:
       url: https://skill-news.flisk.si
       checks: |
